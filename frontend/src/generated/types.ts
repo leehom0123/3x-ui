@@ -51,6 +51,12 @@ export interface AllSetting {
   networkTrafficMode: string;
   nodeDownThreshold: number;
   nodeTrafficFetchTimeout: number;
+  oidcClientId: string;
+  oidcClientSecret: string;
+  oidcEnable: boolean;
+  oidcIssuer: string;
+  oidcScopes: string;
+  oidcUsernameClaim: string;
   outboundDownThreshold: number;
   pageSize: number;
   panelOutbound: string;
@@ -234,6 +240,7 @@ export interface AllSettingView {
   hasDiscordBotToken: boolean;
   hasLdapPassword: boolean;
   hasNordSecret: boolean;
+  hasOidcClientSecret: boolean;
   hasSmtpPassword: boolean;
   hasTgBotToken: boolean;
   hasTwoFactorToken: boolean;
@@ -267,6 +274,12 @@ export interface AllSettingView {
   networkTrafficMode: string;
   nodeDownThreshold: number;
   nodeTrafficFetchTimeout: number;
+  oidcClientId: string;
+  oidcClientSecret: string;
+  oidcEnable: boolean;
+  oidcIssuer: string;
+  oidcScopes: string;
+  oidcUsernameClaim: string;
   outboundDownThreshold: number;
   pageSize: number;
   panelOutbound: string;

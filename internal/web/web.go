@@ -265,6 +265,7 @@ func (s *Server) initRouter() (*gin.Engine, error) {
 	g.GET("/icons/:name", controller.ServePWAIcon)
 
 	s.index = controller.NewIndexController(g)
+	controller.NewOAuthController(g)
 	s.panel = controller.NewXUIController(g)
 	s.api = controller.NewAPIController(g, engine)
 

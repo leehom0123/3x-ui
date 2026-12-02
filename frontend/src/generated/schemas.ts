@@ -155,6 +155,24 @@ export const SCHEMAS: Record<string, unknown> = {
         "example": 4,
         "type": "integer"
       },
+      "oidcClientId": {
+        "type": "string"
+      },
+      "oidcClientSecret": {
+        "type": "string"
+      },
+      "oidcEnable": {
+        "type": "boolean"
+      },
+      "oidcIssuer": {
+        "type": "string"
+      },
+      "oidcScopes": {
+        "type": "string"
+      },
+      "oidcUsernameClaim": {
+        "type": "string"
+      },
       "outboundDownThreshold": {
         "maximum": 100,
         "minimum": 1,
@@ -716,6 +734,12 @@ export const SCHEMAS: Record<string, unknown> = {
       "networkTrafficMode",
       "nodeDownThreshold",
       "nodeTrafficFetchTimeout",
+      "oidcClientId",
+      "oidcClientSecret",
+      "oidcEnable",
+      "oidcIssuer",
+      "oidcScopes",
+      "oidcUsernameClaim",
       "outboundDownThreshold",
       "pageSize",
       "panelOutbound",
@@ -948,6 +972,9 @@ export const SCHEMAS: Record<string, unknown> = {
       "hasNordSecret": {
         "type": "boolean"
       },
+      "hasOidcClientSecret": {
+        "type": "boolean"
+      },
       "hasSmtpPassword": {
         "type": "boolean"
       },
@@ -1061,6 +1088,24 @@ export const SCHEMAS: Record<string, unknown> = {
       "nodeTrafficFetchTimeout": {
         "example": 4,
         "type": "integer"
+      },
+      "oidcClientId": {
+        "type": "string"
+      },
+      "oidcClientSecret": {
+        "type": "string"
+      },
+      "oidcEnable": {
+        "type": "boolean"
+      },
+      "oidcIssuer": {
+        "type": "string"
+      },
+      "oidcScopes": {
+        "type": "string"
+      },
+      "oidcUsernameClaim": {
+        "type": "string"
       },
       "outboundDownThreshold": {
         "maximum": 100,
@@ -1600,6 +1645,7 @@ export const SCHEMAS: Record<string, unknown> = {
       "hasDiscordBotToken",
       "hasLdapPassword",
       "hasNordSecret",
+      "hasOidcClientSecret",
       "hasSmtpPassword",
       "hasTgBotToken",
       "hasTwoFactorToken",
@@ -1633,6 +1679,12 @@ export const SCHEMAS: Record<string, unknown> = {
       "networkTrafficMode",
       "nodeDownThreshold",
       "nodeTrafficFetchTimeout",
+      "oidcClientId",
+      "oidcClientSecret",
+      "oidcEnable",
+      "oidcIssuer",
+      "oidcScopes",
+      "oidcUsernameClaim",
       "outboundDownThreshold",
       "pageSize",
       "panelOutbound",

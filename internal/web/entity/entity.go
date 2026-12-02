@@ -116,6 +116,13 @@ type AllSetting struct {
 	TwoFactorEnable bool   `json:"twoFactorEnable" form:"twoFactorEnable"`
 	TwoFactorToken  string `json:"twoFactorToken" form:"twoFactorToken"`
 
+	OidcEnable        bool   `json:"oidcEnable" form:"oidcEnable"`
+	OidcIssuer        string `json:"oidcIssuer" form:"oidcIssuer"`
+	OidcClientID      string `json:"oidcClientId" form:"oidcClientId"`
+	OidcClientSecret  string `json:"oidcClientSecret" form:"oidcClientSecret"`
+	OidcScopes        string `json:"oidcScopes" form:"oidcScopes"`
+	OidcUsernameClaim string `json:"oidcUsernameClaim" form:"oidcUsernameClaim"`
+
 	HappLinkEnable              bool   `json:"happLinkEnable" form:"happLinkEnable"`
 	SubEnable                   bool   `json:"subEnable" form:"subEnable"`
 	SubJsonEnable               bool   `json:"subJsonEnable" form:"subJsonEnable"`
@@ -265,6 +272,7 @@ type AllSettingView struct {
 	HasDiscordBotToken  bool `json:"hasDiscordBotToken"`
 	HasWechatWebhookURL bool `json:"hasWechatWebhookURL"`
 	HasWechatToken      bool `json:"hasWechatToken"`
+	HasOidcClientSecret bool `json:"hasOidcClientSecret"`
 }
 
 func pathHasForbiddenChar(s string) bool {

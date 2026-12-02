@@ -47,6 +47,8 @@ type User struct {
 	Username   string `json:"username"`
 	Password   string `json:"password"`
 	LoginEpoch int64  `json:"-" gorm:"default:0"`
+	// "sub" claim bound on first SSO login; empty for local-password users.
+	OidcSubject string `json:"-" gorm:"index;size:255;default:''"`
 }
 
 // Inbound represents an Xray inbound configuration with traffic statistics and settings.

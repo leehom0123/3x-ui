@@ -181,6 +181,24 @@
             "example": 4,
             "type": "integer"
           },
+          "oidcClientId": {
+            "type": "string"
+          },
+          "oidcClientSecret": {
+            "type": "string"
+          },
+          "oidcEnable": {
+            "type": "boolean"
+          },
+          "oidcIssuer": {
+            "type": "string"
+          },
+          "oidcScopes": {
+            "type": "string"
+          },
+          "oidcUsernameClaim": {
+            "type": "string"
+          },
           "outboundDownThreshold": {
             "maximum": 100,
             "minimum": 1,
@@ -742,6 +760,12 @@
           "networkTrafficMode",
           "nodeDownThreshold",
           "nodeTrafficFetchTimeout",
+          "oidcClientId",
+          "oidcClientSecret",
+          "oidcEnable",
+          "oidcIssuer",
+          "oidcScopes",
+          "oidcUsernameClaim",
           "outboundDownThreshold",
           "pageSize",
           "panelOutbound",
@@ -974,6 +998,9 @@
           "hasNordSecret": {
             "type": "boolean"
           },
+          "hasOidcClientSecret": {
+            "type": "boolean"
+          },
           "hasSmtpPassword": {
             "type": "boolean"
           },
@@ -1087,6 +1114,24 @@
           "nodeTrafficFetchTimeout": {
             "example": 4,
             "type": "integer"
+          },
+          "oidcClientId": {
+            "type": "string"
+          },
+          "oidcClientSecret": {
+            "type": "string"
+          },
+          "oidcEnable": {
+            "type": "boolean"
+          },
+          "oidcIssuer": {
+            "type": "string"
+          },
+          "oidcScopes": {
+            "type": "string"
+          },
+          "oidcUsernameClaim": {
+            "type": "string"
           },
           "outboundDownThreshold": {
             "maximum": 100,
@@ -1626,6 +1671,7 @@
           "hasDiscordBotToken",
           "hasLdapPassword",
           "hasNordSecret",
+          "hasOidcClientSecret",
           "hasSmtpPassword",
           "hasTgBotToken",
           "hasTwoFactorToken",
@@ -1659,6 +1705,12 @@
           "networkTrafficMode",
           "nodeDownThreshold",
           "nodeTrafficFetchTimeout",
+          "oidcClientId",
+          "oidcClientSecret",
+          "oidcEnable",
+          "oidcIssuer",
+          "oidcScopes",
+          "oidcUsernameClaim",
           "outboundDownThreshold",
           "pageSize",
           "panelOutbound",
@@ -6674,6 +6726,100 @@
                 "example": {
                   "success": true,
                   "obj": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/getOidcEnable": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Returns whether OIDC SSO login is fully configured (enabled with issuer, client ID and secret) — used by the login page to decide whether to show the SSO button.",
+        "operationId": "post_getOidcEnable",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "obj": {}
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "obj": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/login": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Start the OIDC authorization-code flow: stores the CSRF state in the session and 302-redirects to the provider authorize endpoint configured in Settings.",
+        "operationId": "get_oauth_login",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "obj": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/callback": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "OIDC redirect target: verifies the state and ID token, finds or creates the panel user by the configured username claim (matched by subject on later logins), sets the session cookie and redirects to the panel. Errors redirect back to the login page with ?error=oidc_*.",
+        "operationId": "get_oauth_callback",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "obj": {}
+                  }
                 }
               }
             }

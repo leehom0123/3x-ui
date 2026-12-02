@@ -250,6 +250,25 @@ export const sections: readonly Section[] = [
           'Returns whether 2FA is enabled on the panel — used by the login page to decide whether to show the OTP field.',
         response: '{\n  "success": true,\n  "obj": false\n}',
       },
+      {
+        method: 'POST',
+        path: '/getOidcEnable',
+        summary:
+          'Returns whether OIDC SSO login is fully configured (enabled with issuer, client ID and secret) — used by the login page to decide whether to show the SSO button.',
+        response: '{\n  "success": true,\n  "obj": false\n}',
+      },
+      {
+        method: 'GET',
+        path: '/oauth/login',
+        summary:
+          'Start the OIDC authorization-code flow: stores the CSRF state in the session and 302-redirects to the provider authorize endpoint configured in Settings.',
+      },
+      {
+        method: 'GET',
+        path: '/oauth/callback',
+        summary:
+          'OIDC redirect target: verifies the state and ID token, finds or creates the panel user by the configured username claim (matched by subject on later logins), sets the session cookie and redirects to the panel. Errors redirect back to the login page with ?error=oidc_*.',
+      },
     ],
   },
 

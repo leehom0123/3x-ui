@@ -259,6 +259,14 @@ var defaultValueMap = map[string]string{
 	"ldapDefaultExpiryDays":  "0",
 	"ldapDefaultLimitIP":     "0",
 
+	// OIDC (SSO panel login) defaults
+	"oidcEnable":        "false",
+	"oidcIssuer":        "",
+	"oidcClientId":      "",
+	"oidcClientSecret":  "",
+	"oidcScopes":        "openid,profile,email",
+	"oidcUsernameClaim": "email",
+
 	// Event bus — per-subscriber event filtering (empty = all disabled)
 	"tgEnabledEvents":   "login.attempt,cpu.high",
 	"smtpEnabledEvents": "login.attempt,cpu.high",
@@ -405,6 +413,7 @@ func (s *SettingService) GetAllSettingView() (*entity.AllSettingView, error) {
 	view.HasDiscordBotToken = secretConfigured(allSetting.DiscordBotToken)
 	view.HasWechatWebhookURL = secretConfigured(allSetting.WechatWebhookURL)
 	view.HasWechatToken = secretConfigured(allSetting.WechatToken)
+	view.HasOidcClientSecret = secretConfigured(allSetting.OidcClientSecret)
 	var apiTokenCount int64
 	if err := database.GetDB().Model(model.ApiToken{}).Where("enabled = ?", true).Count(&apiTokenCount).Error; err == nil {
 		view.HasApiToken = apiTokenCount > 0
@@ -416,6 +425,7 @@ func (s *SettingService) GetAllSettingView() (*entity.AllSettingView, error) {
 	view.DiscordBotToken = ""
 	view.WechatWebhookURL = ""
 	view.WechatToken = ""
+	view.OidcClientSecret = ""
 	return view, nil
 }
 
@@ -1554,6 +1564,32 @@ func (s *SettingService) GetLdapDefaultLimitIP() (int, error) {
 	return s.getInt("ldapDefaultLimitIP")
 }
 
+// OIDC (SSO panel login) settings
+
+func (s *SettingService) GetOidcEnable() (bool, error) {
+	return s.getBool("oidcEnable")
+}
+
+func (s *SettingService) GetOidcIssuer() (string, error) {
+	return s.getString("oidcIssuer")
+}
+
+func (s *SettingService) GetOidcClientID() (string, error) {
+	return s.getString("oidcClientId")
+}
+
+func (s *SettingService) GetOidcClientSecret() (string, error) {
+	return s.getString("oidcClientSecret")
+}
+
+func (s *SettingService) GetOidcScopes() (string, error) {
+	return s.getString("oidcScopes")
+}
+
+func (s *SettingService) GetOidcUsernameClaim() (string, error) {
+	return s.getString("oidcUsernameClaim")
+}
+
 // Event bus — per-subscriber event filtering
 
 func (s *SettingService) GetTgEnabledEvents() (string, error) {
@@ -1773,6 +1809,7 @@ type SecretClears struct {
 	DiscordBotToken  bool
 	WechatWebhookURL bool
 	WechatToken      bool
+	OidcClientSecret bool
 }
 
 func (s *SettingService) UpdateAllSetting(allSetting *entity.AllSetting, clears SecretClears) error {
@@ -1984,6 +2021,13 @@ func (s *SettingService) preserveRedactedSecrets(allSetting *entity.AllSetting, 
 			return err
 		}
 		allSetting.WechatToken = value
+	}
+	if !clears.OidcClientSecret && strings.TrimSpace(allSetting.OidcClientSecret) == "" {
+		value, err := s.GetOidcClientSecret()
+		if err != nil {
+			return err
+		}
+		allSetting.OidcClientSecret = value
 	}
 	return nil
 }
@@ -2204,6 +2248,7 @@ var factoryDefaultSecretKeys = map[string]bool{
 	"discordBotToken":  true,
 	"wechatWebhookURL": true,
 	"wechatToken":      true,
+	"oidcClientSecret": true,
 }
 
 /*

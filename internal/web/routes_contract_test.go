@@ -25,7 +25,8 @@ constructs the real router and diffs it against the registry both ways.
 
 Scope: everything under /panel/api/ plus the session-auth surface the
 registry also documents (/login, /logout, /csrf-token, /sponsors,
-/getTwoFactorEnable, /ws). SPA page routes are UI, not API, and stay out;
+/getTwoFactorEnable, /getOidcEnable, /oauth/login, /oauth/callback, /ws).
+SPA page routes are UI, not API, and stay out;
 registry paths that start with "/{" describe the standalone subscription
 server, which this engine does not serve.
 */
@@ -36,6 +37,9 @@ var contractExtraRoutes = map[string]bool{
 	"GET /csrf-token":          true,
 	"GET /sponsors":            true,
 	"POST /getTwoFactorEnable": true,
+	"POST /getOidcEnable":      true,
+	"GET /oauth/login":         true,
+	"GET /oauth/callback":      true,
 	"GET /ws":                  true,
 }
 
