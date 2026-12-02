@@ -145,7 +145,8 @@
         "emptyPassword": "Vui lòng nhập mật khẩu.",
         "wrongUsernameOrPassword": "Tên người dùng, mật khẩu hoặc mã xác thực hai yếu tố không hợp lệ.",
         "successLogin": "Bạn đã đăng nhập vào tài khoản thành công.",
-        "oidcLoginFailed": "Đăng nhập một lần thất bại. Hãy thử lại hoặc đăng nhập bằng tài khoản cục bộ."
+        "oidcLoginFailed": "Đăng nhập một lần thất bại. Hãy thử lại hoặc đăng nhập bằng tài khoản cục bộ.",
+        "oidcLinkExpired": "Phiên xác minh đã hết hạn. Vui lòng đăng nhập lại."
       },
       "sso": "Đăng nhập bằng SSO"
     },
@@ -2050,7 +2051,7 @@
         "scopes": "Phạm vi",
         "scopesDesc": "Phân tách bằng dấu phẩy hoặc dấu cách; openid luôn được yêu cầu.",
         "usernameClaim": "Claim tên người dùng",
-        "usernameClaimDesc": "Claim trong ID token được dùng làm tên người dùng bảng điều khiển khi đăng nhập lần đầu, ví dụ email."
+        "usernameClaimDesc": "Claim trong ID token dùng làm tên người dùng gợi ý khi đăng ký tài khoản mới, ví dụ name."
       }
     },
     "xray": {
@@ -2715,6 +2716,24 @@
       "visit": "Truy cập",
       "yourBrand": "Thương hiệu của bạn ở đây",
       "yourBrandText": "Đưa công ty bạn đến hàng nghìn quản trị viên máy chủ mở 3X-UI mỗi ngày."
+    },
+    "link": {
+      "title": "Gắn kết tài khoản",
+      "intro": "Bạn đã đăng nhập bằng {email}. Hãy chọn cách tiếp tục.",
+      "introNoEmail": "Danh tính đã được xác minh. Hãy chọn cách tiếp tục.",
+      "bindTitle": "Gắn vào tài khoản hiện có",
+      "bindDesc": "Nhập tên người dùng và mật khẩu của một tài khoản panel hiện có để gắn danh tính này vào tài khoản đó. Tài khoản panel chỉ nhận bằng tên người dùng; email không được lưu.",
+      "bindButton": "Đăng nhập và gắn",
+      "registerTitle": "Tạo tài khoản mới",
+      "registerDesc": "Một người dùng panel mới sẽ được tạo với mật khẩu khó đoán. Tên gợi ý lấy từ danh tính của bạn và có thể thay đổi.",
+      "registerButton": "Tạo tài khoản mới",
+      "backToLogin": "Quay lại đăng nhập",
+      "toasts": {
+        "linked": "Đã gắn kết tài khoản",
+        "alreadyBound": "Tài khoản này đã gắn với danh tính khác",
+        "nameTaken": "Tên người dùng đã được sử dụng",
+        "linkFailed": "Gắn kết tài khoản thất bại. Vui lòng thử lại."
+      }
     }
   },
   "tgbot": {

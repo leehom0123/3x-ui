@@ -6802,7 +6802,7 @@
         "tags": [
           "Authentication"
         ],
-        "summary": "OIDC redirect target: verifies the state and ID token, finds or creates the panel user by the configured username claim (matched by subject on later logins), sets the session cookie and redirects to the panel. Errors redirect back to the login page with ?error=oidc_*.",
+        "summary": "OIDC redirect target: verifies the state and ID token; an oidc_subject match logs straight into the panel, otherwise the verified claims park in the session and the browser is sent to /oauth/link. Errors redirect back to the login page with ?error=oidc_*.",
         "operationId": "get_oauth_callback",
         "responses": {
           "200": {
@@ -6820,6 +6820,218 @@
                     },
                     "obj": {}
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/link": {
+      "get": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Standalone first-login account-link page (link.html): choose between linking an existing panel account or registering a new user for the verified OIDC identity. Redirects to the login page when no claims are parked.",
+        "operationId": "get_oauth_link",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "obj": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/link/info": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Returns the parked OIDC identity for the link page: suggested username (from the configured username claim), email, and whether 2FA is enabled on the panel.",
+        "operationId": "post_oauth_link_info",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "obj": {}
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "obj": {
+                    "suggestedUsername": "jane",
+                    "email": "jane@example.com",
+                    "twoFactorEnable": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/link/bind": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Links the parked OIDC subject to an existing panel account after username+password (+2FA code when enabled) verification; the account must not have a subject bound yet. Panel accounts store no email, so the identifier is the username only. On success the session is logged in as that user.",
+        "operationId": "post_oauth_link_bind",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "description": "Existing panel username (email is not an identifier)."
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Account password."
+                  },
+                  "twoFactorCode": {
+                    "type": "string",
+                    "description": "OTP code when 2FA is enabled. Omit otherwise."
+                  }
+                },
+                "required": [
+                  "username",
+                  "password"
+                ]
+              },
+              "example": {
+                "username": "admin",
+                "password": "admin"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "obj": {}
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "msg": "Account linked"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Error response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "msg": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "success": false,
+                  "msg": "This account is already linked to another identity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/oauth/link/register": {
+      "post": {
+        "tags": [
+          "Authentication"
+        ],
+        "summary": "Creates a panel user for the parked OIDC subject with the given username (collision returns an error instead of a suffix) and an unguessable random password; the session is logged in as the new user.",
+        "operationId": "post_oauth_link_register",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "description": "Chosen panel username."
+                  }
+                },
+                "required": [
+                  "username"
+                ]
+              },
+              "example": {
+                "username": "jane"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "msg": {
+                      "type": "string"
+                    },
+                    "obj": {}
+                  }
+                },
+                "example": {
+                  "success": true,
+                  "msg": "Account linked"
                 }
               }
             }

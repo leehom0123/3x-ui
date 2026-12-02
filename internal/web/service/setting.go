@@ -265,7 +265,7 @@ var defaultValueMap = map[string]string{
 	"oidcClientId":      "",
 	"oidcClientSecret":  "",
 	"oidcScopes":        "openid,profile,email",
-	"oidcUsernameClaim": "email",
+	"oidcUsernameClaim": "name",
 
 	// Event bus — per-subscriber event filtering (empty = all disabled)
 	"tgEnabledEvents":   "login.attempt,cpu.high",

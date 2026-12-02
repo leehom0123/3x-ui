@@ -145,7 +145,8 @@
         "emptyPassword": "Şifre zorunludur",
         "wrongUsernameOrPassword": "Geçersiz kullanıcı adı, şifre veya iki adımlı doğrulama kodu.",
         "successLogin": "Hesabınıza başarıyla giriş yaptınız.",
-        "oidcLoginFailed": "Tek oturum açma başarısız oldu. Yeniden deneyin veya yerel hesapla giriş yapın."
+        "oidcLoginFailed": "Tek oturum açma başarısız oldu. Yeniden deneyin veya yerel hesapla giriş yapın.",
+        "oidcLinkExpired": "Doğrulama oturumunun süresi doldu. Lütfen yeniden giriş yapın."
       },
       "sso": "SSO ile giriş yap"
     },
@@ -2050,7 +2051,7 @@
         "scopes": "Kapsamlar",
         "scopesDesc": "Virgül veya boşlukla ayrılmış; openid her zaman istenir.",
         "usernameClaim": "Kullanıcı adı claim'i",
-        "usernameClaimDesc": "İlk oturum açmada panel kullanıcı adı olarak kullanılan ID token claim'i, ör. email."
+        "usernameClaimDesc": "Yeni hesap kaydında kullanıcı adını öneren ID token claim alanı, ör. name."
       }
     },
     "xray": {
@@ -2715,6 +2716,24 @@
       "visit": "Ziyaret et",
       "yourBrand": "Markanız burada",
       "yourBrandText": "Şirketinizi her gün 3X-UI açan binlerce sunucu yöneticisinin önüne çıkarın."
+    },
+    "link": {
+      "title": "Hesabı bağla",
+      "intro": "{email} olarak giriş yaptınız. Nasıl devam edeceğinizi seçin.",
+      "introNoEmail": "Kimliğiniz doğrulandı. Nasıl devam edeceğinizi seçin.",
+      "bindTitle": "Mevcut hesaba bağla",
+      "bindDesc": "Bu kimliği bağlamak için paneldeki mevcut bir hesabın kullanıcı adı ve parolasını girin. Panel hesapları yalnızca kullanıcı adı ile tanımlanır; e-posta saklanmaz.",
+      "bindButton": "Giriş yap ve bağla",
+      "registerTitle": "Yeni hesap oluştur",
+      "registerDesc": "Tahmin edilemez parolayla yeni bir panel kullanıcısı oluşturulur. Önerilen kullanıcı adı kimliğinizden gelir ve değiştirilebilir.",
+      "registerButton": "Yeni hesap oluştur",
+      "backToLogin": "Girişe dön",
+      "toasts": {
+        "linked": "Hesap bağlandı",
+        "alreadyBound": "Bu hesap zaten başka bir kimliğe bağlı",
+        "nameTaken": "Bu kullanıcı adı zaten alınmış",
+        "linkFailed": "Hesap bağlanamadı. Lütfen tekrar deneyin."
+      }
     }
   },
   "tgbot": {

@@ -267,7 +267,56 @@ export const sections: readonly Section[] = [
         method: 'GET',
         path: '/oauth/callback',
         summary:
-          'OIDC redirect target: verifies the state and ID token, finds or creates the panel user by the configured username claim (matched by subject on later logins), sets the session cookie and redirects to the panel. Errors redirect back to the login page with ?error=oidc_*.',
+          'OIDC redirect target: verifies the state and ID token; an oidc_subject match logs straight into the panel, otherwise the verified claims park in the session and the browser is sent to /oauth/link. Errors redirect back to the login page with ?error=oidc_*.',
+      },
+      {
+        method: 'GET',
+        path: '/oauth/link',
+        summary:
+          'Standalone first-login account-link page (link.html): choose between linking an existing panel account or registering a new user for the verified OIDC identity. Redirects to the login page when no claims are parked.',
+      },
+      {
+        method: 'POST',
+        path: '/oauth/link/info',
+        summary:
+          'Returns the parked OIDC identity for the link page: suggested username (from the configured username claim), email, and whether 2FA is enabled on the panel.',
+        response:
+          '{\n  "success": true,\n  "obj": { "suggestedUsername": "jane", "email": "jane@example.com", "twoFactorEnable": false }\n}',
+      },
+      {
+        method: 'POST',
+        path: '/oauth/link/bind',
+        summary:
+          'Links the parked OIDC subject to an existing panel account after username+password (+2FA code when enabled) verification; the account must not have a subject bound yet. Panel accounts store no email, so the identifier is the username only. On success the session is logged in as that user.',
+        params: [
+          {
+            name: 'username',
+            in: 'body',
+            type: 'string',
+            desc: 'Existing panel username (email is not an identifier).',
+          },
+          { name: 'password', in: 'body', type: 'string', desc: 'Account password.' },
+          {
+            name: 'twoFactorCode',
+            in: 'body',
+            type: 'string',
+            desc: 'OTP code when 2FA is enabled. Omit otherwise.',
+            optional: true,
+          },
+        ],
+        body: '{\n  "username": "admin",\n  "password": "admin"\n}',
+        response: '{\n  "success": true,\n  "msg": "Account linked"\n}',
+        errorResponse:
+          '{\n  "success": false,\n  "msg": "This account is already linked to another identity"\n}',
+      },
+      {
+        method: 'POST',
+        path: '/oauth/link/register',
+        summary:
+          'Creates a panel user for the parked OIDC subject with the given username (collision returns an error instead of a suffix) and an unguessable random password; the session is logged in as the new user.',
+        params: [{ name: 'username', in: 'body', type: 'string', desc: 'Chosen panel username.' }],
+        body: '{\n  "username": "jane"\n}',
+        response: '{\n  "success": true,\n  "msg": "Account linked"\n}',
       },
     ],
   },

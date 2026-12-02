@@ -145,7 +145,8 @@
         "emptyPassword": "Por favor ingresa la contraseña.",
         "wrongUsernameOrPassword": "Nombre de usuario, contraseña o código de dos factores incorrecto.",
         "successLogin": "Has iniciado sesión en tu cuenta correctamente.",
-        "oidcLoginFailed": "Falló el inicio de sesión único. Inténtelo de nuevo o inicie sesión con una cuenta local."
+        "oidcLoginFailed": "Falló el inicio de sesión único. Inténtelo de nuevo o inicie sesión con una cuenta local.",
+        "oidcLinkExpired": "La sesión de verificación expiró. Inicie sesión de nuevo."
       },
       "sso": "Iniciar sesión con SSO"
     },
@@ -2050,7 +2051,7 @@
         "scopes": "Ámbitos",
         "scopesDesc": "Separados por comas o espacios; openid siempre se solicita.",
         "usernameClaim": "Reclamo de usuario",
-        "usernameClaimDesc": "Reclamo del ID token usado como usuario del panel en el primer inicio, p. ej. email."
+        "usernameClaimDesc": "Declaración del ID token que sugiere el nombre de usuario al registrar una cuenta nueva, p. ej. name."
       }
     },
     "xray": {
@@ -2715,6 +2716,24 @@
       "visit": "Visitar",
       "yourBrand": "Tu marca aquí",
       "yourBrandText": "Muestra tu empresa a miles de administradores de servidores que abren 3X-UI cada día."
+    },
+    "link": {
+      "title": "Vincular cuenta",
+      "intro": "Inició sesión como {email}. Elija cómo continuar.",
+      "introNoEmail": "Identidad verificada. Elija cómo continuar.",
+      "bindTitle": "Vincular una cuenta existente",
+      "bindDesc": "Introduzca el usuario y la contraseña de una cuenta existente del panel para asociar esta identidad a ella. Las cuentas del panel se identifican solo por usuario; el correo no se almacena.",
+      "bindButton": "Iniciar sesión y vincular",
+      "registerTitle": "Crear una cuenta nueva",
+      "registerDesc": "Se creará un usuario nuevo del panel con una contraseña difícil de adivinar. El nombre sugerido procede de su identidad y puede cambiarse.",
+      "registerButton": "Crear cuenta nueva",
+      "backToLogin": "Volver al inicio de sesión",
+      "toasts": {
+        "linked": "Cuenta vinculada",
+        "alreadyBound": "Esta cuenta ya está vinculada a otra identidad",
+        "nameTaken": "Ese nombre de usuario ya está en uso",
+        "linkFailed": "Error al vincular la cuenta. Inténtelo de nuevo."
+      }
     }
   },
   "tgbot": {

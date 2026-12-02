@@ -1,0 +1,22 @@
+.link-intro {
+  margin: 0 0 8px;
+  color: var(--color-text-subtle);
+  font-size: 13px;
+  text-align: center;
+}
+
+.link-divider.ant-divider {
+  margin: 20px 0 8px;
+}
+
+.link-desc {
+  margin: 0 0 12px;
+  color: var(--color-text-subtle);
+  font-size: 12px;
+}
+
+.link-back {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 13px;
+}

@@ -145,7 +145,8 @@
         "emptyPassword": "请输入密码",
         "wrongUsernameOrPassword": "用户名、密码或双重验证码无效。",
         "successLogin": "您已成功登录您的账户。",
-        "oidcLoginFailed": "单点登录失败，请重试或使用本地账号登录。"
+        "oidcLoginFailed": "单点登录失败，请重试或使用本地账号登录。",
+        "oidcLinkExpired": "验证会话已过期，请重新登录"
       },
       "sso": "使用统一认证登录"
     },
@@ -2050,7 +2051,7 @@
         "scopes": "授权范围（Scopes）",
         "scopesDesc": "用逗号或空格分隔；始终包含 openid。",
         "usernameClaim": "用户名来源（Claim）",
-        "usernameClaimDesc": "首次登录时用作面板用户名的 ID Token 字段，默认 email。"
+        "usernameClaimDesc": "注册新账户时作为默认用户名的 ID Token 声明字段，如 name。"
       }
     },
     "xray": {
@@ -2715,6 +2716,24 @@
       "visit": "访问",
       "yourBrand": "您的品牌展示位",
       "yourBrandText": "让每天打开 3X-UI 的数千名服务器管理员看到您的公司。"
+    },
+    "link": {
+      "title": "关联账户",
+      "intro": "已通过 {email} 验证身份，请选择继续方式。",
+      "introNoEmail": "身份验证完成，请选择继续方式。",
+      "bindTitle": "绑定已有账户",
+      "bindDesc": "输入面板已有账户的用户名和密码，将该身份绑定到此账户；面板账户只认用户名，不保存邮箱。",
+      "bindButton": "登录并绑定",
+      "registerTitle": "注册新账户",
+      "registerDesc": "将创建一个随机密码的新面板用户；默认用户名取自身份信息，可修改。",
+      "registerButton": "创建新账户",
+      "backToLogin": "返回登录",
+      "toasts": {
+        "linked": "账户已关联",
+        "alreadyBound": "该账号已绑定其他身份",
+        "nameTaken": "该用户名已被占用",
+        "linkFailed": "账户关联失败，请重试"
+      }
     }
   },
   "tgbot": {

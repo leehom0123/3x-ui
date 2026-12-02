@@ -145,7 +145,8 @@
         "emptyPassword": "Zadajte heslo",
         "wrongUsernameOrPassword": "Nesprávne používateľské meno, heslo alebo kód dvojfaktorového overenia.",
         "successLogin": "Úspešne ste sa prihlásili.",
-        "oidcLoginFailed": "Jednotné prihlásenie zlyhalo. Skúste to znova alebo sa prihláste lokálnym účtom."
+        "oidcLoginFailed": "Jednotné prihlásenie zlyhalo. Skúste to znova alebo sa prihláste lokálnym účtom.",
+        "oidcLinkExpired": "Platnosť overovacej relácie vypršala. Prihláste sa znova."
       },
       "sso": "Prihlásiť sa cez SSO"
     },
@@ -2171,7 +2172,7 @@
         "scopes": "Oblasti",
         "scopesDesc": "Oddelené čiarkami alebo medzermi; openid sa požaduje vždy.",
         "usernameClaim": "Claim používateľského mena",
-        "usernameClaimDesc": "Claim z ID tokenu použitý ako meno používateľa panela pri prvom prihlásení, napr. email."
+        "usernameClaimDesc": "Claim ID tokenu, ktorý pri registrácii nového účtu navrhuje používateľské meno, napr. name."
       }
     },
     "xray": {
@@ -2715,6 +2716,24 @@
       "visit": "Navštíviť",
       "yourBrand": "Miesto pre vašu značku",
       "yourBrandText": "Predstavte svoju spoločnosť tisícom správcov serverov, ktorí denne otvárajú 3X-UI."
+    },
+    "link": {
+      "title": "Prepojenie účtu",
+      "intro": "Prihlásili ste sa ako {email}. Zvoľte, ako pokračovať.",
+      "introNoEmail": "Totožnosť overená. Zvoľte, ako pokračovať.",
+      "bindTitle": "Prepojiť s existujúcim účtom",
+      "bindDesc": "Zadajte používateľské meno a heslo existujúceho účtu panela a prepojte túto identitu s ním. účty panela sa poznajú len podľa mena; e-mail sa neuchováva.",
+      "bindButton": "Prihlásiť a prepojiť",
+      "registerTitle": "Vytvoriť nový účet",
+      "registerDesc": "Vytvorí sa nový používateľ panela s ťažko uhádnuteľným heslom. Navrhované meno pochádza z vašej identity a dá sa zmeniť.",
+      "registerButton": "Vytvoriť nový účet",
+      "backToLogin": "Späť na prihlásenie",
+      "toasts": {
+        "linked": "Účet prepojený",
+        "alreadyBound": "Tento účet je už prepojený s inou identitou",
+        "nameTaken": "Toto používateľské meno je už obsadené",
+        "linkFailed": "Prepojenie účtu zlyhalo. Skúste to znova."
+      }
     }
   },
   "tgbot": {

@@ -145,7 +145,8 @@
         "emptyPassword": "Senha é obrigatória",
         "wrongUsernameOrPassword": "Nome de usuário, senha ou código de dois fatores inválido.",
         "successLogin": "Você entrou na sua conta com sucesso.",
-        "oidcLoginFailed": "Falha no single sign-on. Tente novamente ou entre com uma conta local."
+        "oidcLoginFailed": "Falha no single sign-on. Tente novamente ou entre com uma conta local.",
+        "oidcLinkExpired": "A sessão de verificação expirou. Entre novamente."
       },
       "sso": "Entrar com SSO"
     },
@@ -2050,7 +2051,7 @@
         "scopes": "Escopos",
         "scopesDesc": "Separados por vírgula ou espaço; openid é sempre solicitado.",
         "usernameClaim": "Claim de nome de usuário",
-        "usernameClaimDesc": "Claim do ID token usada como nome de usuário do painel no primeiro login, ex. email."
+        "usernameClaimDesc": "Claim do ID token que sugere o nome de usuário ao registrar nova conta, ex.: name."
       }
     },
     "xray": {
@@ -2715,6 +2716,24 @@
       "visit": "Visitar",
       "yourBrand": "Sua marca aqui",
       "yourBrandText": "Coloque sua empresa diante de milhares de administradores de servidores que abrem o 3X-UI todos os dias."
+    },
+    "link": {
+      "title": "Vincular conta",
+      "intro": "Você entrou como {email}. Escolha como continuar.",
+      "introNoEmail": "Identidade verificada. Escolha como continuar.",
+      "bindTitle": "Vincular a uma conta existente",
+      "bindDesc": "Informe usuário e senha de uma conta existente do painel para vincular esta identidade a ela. As contas do painel são identificadas somente por usuário; e-mail não é armazenado.",
+      "bindButton": "Entrar e vincular",
+      "registerTitle": "Criar nova conta",
+      "registerDesc": "Será criado um novo usuário no painel com senha difícil de adivinhar. O nome sugerido vem da sua identidade e pode ser alterado.",
+      "registerButton": "Criar nova conta",
+      "backToLogin": "Voltar ao login",
+      "toasts": {
+        "linked": "Conta vinculada",
+        "alreadyBound": "Esta conta já está vinculada a outra identidade",
+        "nameTaken": "Esse nome de usuário já está em uso",
+        "linkFailed": "Falha ao vincular a conta. Tente novamente."
+      }
     }
   },
   "tgbot": {

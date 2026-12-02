@@ -184,7 +184,7 @@ export class AllSetting {
   oidcClientId = '';
   oidcClientSecret = '';
   oidcScopes = 'openid,profile,email';
-  oidcUsernameClaim = 'email';
+  oidcUsernameClaim = 'name';
   tgEnabledEvents = 'login.attempt,cpu.high';
   smtpEnable = false;
   smtpHost = '';

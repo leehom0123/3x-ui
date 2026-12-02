@@ -3,6 +3,7 @@ package controller
 import (
 	"context"
 	"crypto/rand"
+	"encoding/gob"
 	"encoding/hex"
 	"errors"
 	"fmt"
@@ -30,11 +31,26 @@ import (
 
 const (
 	oidcStateKey        = "OIDC_STATE"
+	oidcPendingKey      = "OIDC_PENDING"
 	oidcDiscoveryBudget = 10 * time.Second
+	oidcLinkTTL         = 10 * time.Minute
 	// Password is stored as a bcrypt digest, so OIDC-created users get an
 	// unguessable one instead of an unusable placeholder string.
 	oidcRandomPasswordLen = 32
 )
+
+// pendingOIDC carries the verified first-login claims between the callback and
+// the account-link page; a struct keeps the session gob payload closed.
+type pendingOIDC struct {
+	Subject   string
+	Suggested string
+	Email     string
+	IssuedAt  int64
+}
+
+func init() {
+	gob.Register(pendingOIDC{})
+}
 
 // OAuthController serves the OIDC SSO login routes and their enable probe.
 // Each request re-reads settings so changes apply without a panel restart.
@@ -42,6 +58,7 @@ type OAuthController struct {
 	BaseController
 
 	settingService service.SettingService
+	userService    panel.UserService
 }
 
 // NewOAuthController creates a new OAuthController and initializes its routes.
@@ -54,6 +71,10 @@ func NewOAuthController(g *gin.RouterGroup) *OAuthController {
 func (a *OAuthController) initRouter(g *gin.RouterGroup) {
 	g.GET("/oauth/login", a.oauthLogin)
 	g.GET("/oauth/callback", a.oauthCallback)
+	g.GET("/oauth/link", a.linkPage)
+	g.POST("/oauth/link/info", middleware.CSRFMiddleware(getRemoteIp), a.linkInfo)
+	g.POST("/oauth/link/bind", middleware.CSRFMiddleware(getRemoteIp), a.linkBind)
+	g.POST("/oauth/link/register", middleware.CSRFMiddleware(getRemoteIp), a.linkRegister)
 	g.POST("/getOidcEnable", middleware.CSRFMiddleware(getRemoteIp), a.getOidcEnable)
 }
 
@@ -229,20 +250,42 @@ func (a *OAuthController) oauthCallback(c *gin.Context) {
 		return
 	}
 
-	user, err := a.findOrCreateOIDCUser(claims, subject)
-	if err != nil {
+	user := &model.User{}
+	err = database.GetDB().Where("oidc_subject = ?", subject).First(user).Error
+	if err == nil {
+		a.loginAndFinish(c, user, "logged in via OIDC")
+		return
+	}
+	if !errors.Is(err, gorm.ErrRecordNotFound) {
 		logger.Warning("OIDC user lookup error:", err)
 		a.redirectLoginError(c, basePath, "user")
 		return
 	}
-	if err := session.SetLoginUser(c, user); err != nil {
-		logger.Warning("OIDC session error:", err)
+
+	// Unknown subject: never guess a local account. Park the verified claims in
+	// the session and let the user choose link-or-register on /oauth/link.
+	s.Set(oidcPendingKey, pendingOIDC{
+		Subject:   subject,
+		Suggested: oidcSuggestedUsername(claims, subject, a.oidcUsernameClaim()),
+		Email:     oidcClaimEmail(claims),
+		IssuedAt:  time.Now().Unix(),
+	})
+	if err := s.Save(); err != nil {
+		logger.Warning("OIDC pending save error:", err)
 		a.redirectLoginError(c, basePath, "session")
 		return
 	}
+	c.Redirect(http.StatusTemporaryRedirect, basePath+"oauth/link")
+}
 
-	logger.Infof("logged in via OIDC: sub=%q, username=%q", subject, user.Username)
-	c.Redirect(http.StatusTemporaryRedirect, basePath+"panel/")
+func (a *OAuthController) loginAndFinish(c *gin.Context, user *model.User, verb string) {
+	if err := session.SetLoginUser(c, user); err != nil {
+		logger.Warning("OIDC session error:", err)
+		a.redirectLoginError(c, c.GetString("base_path"), "session")
+		return
+	}
+	logger.Infof("%s: sub=%q, username=%q", verb, user.OidcSubject, user.Username)
+	c.Redirect(http.StatusTemporaryRedirect, c.GetString("base_path")+"panel/")
 }
 
 func (a *OAuthController) redirectLoginError(c *gin.Context, basePath, code string) {
@@ -250,54 +293,164 @@ func (a *OAuthController) redirectLoginError(c *gin.Context, basePath, code stri
 	c.Redirect(http.StatusTemporaryRedirect, basePath+"?error=oidc_"+code)
 }
 
-// findOrCreateOIDCUser matches an existing binding by subject, else creates a
-// panel user named after the configured claim, suffixing on collisions.
-func (a *OAuthController) findOrCreateOIDCUser(claims map[string]any, subject string) (*model.User, error) {
-	db := database.GetDB()
+func (a *OAuthController) linkPage(c *gin.Context) {
+	if session.IsLogin(c) {
+		c.Redirect(http.StatusTemporaryRedirect, c.GetString("base_path")+"panel/")
+		return
+	}
+	if _, ok := a.pending(c); !ok {
+		c.Redirect(http.StatusTemporaryRedirect, c.GetString("base_path"))
+		return
+	}
+	serveDistPage(c, "link.html")
+}
 
-	user := &model.User{}
-	err := db.Where("oidc_subject = ?", subject).First(user).Error
-	if err == nil {
-		return user, nil
+// pending returns the parked first-login claims unless they are absent or too old.
+func (a *OAuthController) pending(c *gin.Context) (pendingOIDC, bool) {
+	raw, ok := sessions.Default(c).Get(oidcPendingKey).(pendingOIDC)
+	if !ok || raw.Subject == "" {
+		return pendingOIDC{}, false
 	}
-	if !errors.Is(err, gorm.ErrRecordNotFound) {
-		return nil, err
+	if time.Now().Unix()-raw.IssuedAt > int64(oidcLinkTTL.Seconds()) {
+		return pendingOIDC{}, false
 	}
+	return raw, true
+}
 
-	_, _, _, _, usernameClaim, _ := a.oidcSettings()
-	if usernameClaim == "" {
-		usernameClaim = "email"
+func (a *OAuthController) dropPending(c *gin.Context) {
+	s := sessions.Default(c)
+	s.Delete(oidcPendingKey)
+	if err := s.Save(); err != nil {
+		logger.Warning("OIDC pending cleanup error:", err)
 	}
-	username, _ := claims[usernameClaim].(string)
-	if username == "" {
-		username = subject
-	}
-	if len(username) > panel.MaxUsernameLength {
-		username = username[:panel.MaxUsernameLength]
-	}
+}
 
-	baseUsername := username
-	for i := 1; ; i++ {
-		var count int64
-		if err := db.Model(&model.User{}).Where("username = ?", username).Count(&count).Error; err != nil {
-			return nil, err
-		}
-		if count == 0 {
-			break
-		}
-		username = baseUsername + "_" + fmt.Sprint(i)
+func (a *OAuthController) oidcUsernameClaim() string {
+	claim, _ := a.settingService.GetOidcUsernameClaim()
+	if claim == "" {
+		claim = "name"
 	}
+	return claim
+}
 
+type oidcLinkInfo struct {
+	SuggestedUsername string `json:"suggestedUsername" example:"jane"`
+	Email             string `json:"email" example:"jane@example.com"`
+	TwoFactorEnable   bool   `json:"twoFactorEnable"`
+}
+
+func (a *OAuthController) linkInfo(c *gin.Context) {
+	p, ok := a.pending(c)
+	if !ok {
+		pureJsonMsg(c, http.StatusOK, false, I18nWeb(c, "pages.login.toasts.oidcLinkExpired"))
+		return
+	}
+	tfa, _ := a.settingService.GetTwoFactorEnable()
+	jsonObj(c, oidcLinkInfo{SuggestedUsername: p.Suggested, Email: p.Email, TwoFactorEnable: tfa}, nil)
+}
+
+type oidcBindForm struct {
+	Username      string `json:"username" form:"username"`
+	Password      string `json:"password" form:"password"`
+	TwoFactorCode string `json:"twoFactorCode" form:"twoFactorCode"`
+}
+
+// linkBind attaches the parked subject to an existing password-verified account.
+func (a *OAuthController) linkBind(c *gin.Context) {
+	p, ok := a.pending(c)
+	if !ok {
+		pureJsonMsg(c, http.StatusOK, false, I18nWeb(c, "pages.login.toasts.oidcLinkExpired"))
+		return
+	}
+	var form oidcBindForm
+	if err := c.ShouldBind(&form); err != nil || form.Username == "" || form.Password == "" {
+		pureJsonMsg(c, http.StatusOK, false, I18nWeb(c, "pages.login.toasts.invalidFormData"))
+		return
+	}
+	user, _ := a.userService.CheckUser(form.Username, form.Password, form.TwoFactorCode)
+	if user == nil {
+		pureJsonMsg(c, http.StatusOK, false, I18nWeb(c, "pages.login.toasts.wrongUsernameOrPassword"))
+		return
+	}
+	if user.OidcSubject != "" {
+		pureJsonMsg(c, http.StatusOK, false, I18nWeb(c, "pages.link.toasts.alreadyBound"))
+		return
+	}
+	if err := database.GetDB().Model(user).Update("oidc_subject", p.Subject).Error; err != nil {
+		jsonMsg(c, I18nWeb(c, "pages.link.toasts.linkFailed"), err)
+		return
+	}
+	a.dropPending(c)
+	if err := session.SetLoginUser(c, user); err != nil {
+		jsonMsg(c, I18nWeb(c, "pages.link.toasts.linkFailed"), err)
+		return
+	}
+	jsonMsg(c, I18nWeb(c, "pages.link.toasts.linked"), nil)
+	logger.Infof("bound OIDC identity on first login: sub=%q, username=%q", p.Subject, user.Username)
+}
+
+type oidcRegisterForm struct {
+	Username string `json:"username" form:"username"`
+}
+
+func (a *OAuthController) linkRegister(c *gin.Context) {
+	p, ok := a.pending(c)
+	if !ok {
+		pureJsonMsg(c, http.StatusOK, false, I18nWeb(c, "pages.login.toasts.oidcLinkExpired"))
+		return
+	}
+	var form oidcRegisterForm
+	if err := c.ShouldBind(&form); err != nil {
+		pureJsonMsg(c, http.StatusOK, false, I18nWeb(c, "pages.login.toasts.invalidFormData"))
+		return
+	}
+	username := strings.TrimSpace(form.Username)
+	if username == "" || len(username) > panel.MaxUsernameLength {
+		pureJsonMsg(c, http.StatusOK, false, I18nWeb(c, "pages.login.toasts.emptyUsername"))
+		return
+	}
+	var count int64
+	if err := database.GetDB().Model(&model.User{}).Where("username = ?", username).Count(&count).Error; err != nil {
+		jsonMsg(c, I18nWeb(c, "pages.link.toasts.linkFailed"), err)
+		return
+	}
+	if count > 0 {
+		pureJsonMsg(c, http.StatusOK, false, I18nWeb(c, "pages.link.toasts.nameTaken"))
+		return
+	}
 	hash, err := crypto.HashPasswordAsBcrypt(random.Seq(oidcRandomPasswordLen))
 	if err != nil {
-		return nil, err
+		jsonMsg(c, I18nWeb(c, "pages.link.toasts.linkFailed"), err)
+		return
 	}
-	user = &model.User{
-		Username:    username,
-		Password:    hash,
-		OidcSubject: subject,
+	user := &model.User{Username: username, Password: hash, OidcSubject: p.Subject}
+	if err := database.GetDB().Create(user).Error; err != nil {
+		jsonMsg(c, I18nWeb(c, "pages.link.toasts.linkFailed"), err)
+		return
 	}
-	return user, db.Create(user).Error
+	a.dropPending(c)
+	if err := session.SetLoginUser(c, user); err != nil {
+		jsonMsg(c, I18nWeb(c, "pages.link.toasts.linkFailed"), err)
+		return
+	}
+	jsonMsg(c, I18nWeb(c, "pages.link.toasts.linked"), nil)
+	logger.Infof("registered panel user on first OIDC login: sub=%q, username=%q", p.Subject, username)
+}
+
+func oidcSuggestedUsername(claims map[string]any, subject, claim string) string {
+	suggested, _ := claims[claim].(string)
+	if suggested == "" {
+		suggested = subject
+	}
+	if len(suggested) > panel.MaxUsernameLength {
+		suggested = suggested[:panel.MaxUsernameLength]
+	}
+	return suggested
+}
+
+func oidcClaimEmail(claims map[string]any) string {
+	email, _ := claims["email"].(string)
+	return email
 }
 
 // buildRedirectURI derives the callback URL from the current request unless

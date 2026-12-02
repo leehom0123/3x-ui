@@ -145,7 +145,8 @@
         "emptyPassword": "Kata Sandi diperlukan",
         "wrongUsernameOrPassword": "Username, kata sandi, atau kode dua faktor tidak valid.",
         "successLogin": "Anda telah berhasil masuk ke akun Anda.",
-        "oidcLoginFailed": "Single sign-on gagal. Coba lagi atau masuk dengan akun lokal."
+        "oidcLoginFailed": "Single sign-on gagal. Coba lagi atau masuk dengan akun lokal.",
+        "oidcLinkExpired": "Sesi verifikasi kedaluwarsa. Masuk kembali."
       },
       "sso": "Masuk dengan SSO"
     },
@@ -2050,7 +2051,7 @@
         "scopes": "Scopes",
         "scopesDesc": "Dipisahkan koma atau spasi; openid selalu diminta.",
         "usernameClaim": "Klaim nama pengguna",
-        "usernameClaimDesc": "Klaim ID token yang dipakai sebagai nama pengguna panel saat login pertama, mis. email."
+        "usernameClaimDesc": "Klaim token ID yang menjadi usulan nama pengguna saat mendaftar akun baru, mis. name."
       }
     },
     "xray": {
@@ -2715,6 +2716,24 @@
       "visit": "Kunjungi",
       "yourBrand": "Merek Anda di sini",
       "yourBrandText": "Tampilkan perusahaan Anda kepada ribuan admin server yang membuka 3X-UI setiap hari."
+    },
+    "link": {
+      "title": "Tautkan akun",
+      "intro": "Anda masuk sebagai {email}. Pilih cara melanjutkan.",
+      "introNoEmail": "Identitas Anda terverifikasi. Pilih cara melanjutkan.",
+      "bindTitle": "Tautkan akun yang ada",
+      "bindDesc": "Masukkan nama pengguna dan sandi akun panel yang ada untuk menautkan identitas ini ke akun tersebut. Akun panel dikenali hanya lewat nama pengguna; email tidak disimpan.",
+      "bindButton": "Masuk dan tautkan",
+      "registerTitle": "Buat akun baru",
+      "registerDesc": "Pengguna panel baru dibuat dengan sandi yang tak tertebak. Nama usulan berasal dari identitas Anda dan dapat diubah.",
+      "registerButton": "Buat akun baru",
+      "backToLogin": "Kembali ke login",
+      "toasts": {
+        "linked": "Akun tertaut",
+        "alreadyBound": "Akun ini sudah tertaut ke identitas lain",
+        "nameTaken": "Nama pengguna sudah dipakai",
+        "linkFailed": "Penautan akun gagal. Coba lagi."
+      }
     }
   },
   "tgbot": {

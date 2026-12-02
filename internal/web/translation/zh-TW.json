@@ -145,7 +145,8 @@
         "emptyPassword": "請輸入密碼",
         "wrongUsernameOrPassword": "用戶名、密碼或雙重驗證碼無效。",
         "successLogin": "您已成功登入您的帳戶。",
-        "oidcLoginFailed": "單一登入失敗，請重試或使用本機帳號登入。"
+        "oidcLoginFailed": "單一登入失敗，請重試或使用本機帳號登入。",
+        "oidcLinkExpired": "驗證工作階段已過期，請重新登入"
       },
       "sso": "使用單一身分驗證登入"
     },
@@ -2050,7 +2051,7 @@
         "scopes": "授權範圍（Scopes）",
         "scopesDesc": "以逗號或空格分隔；始終包含 openid。",
         "usernameClaim": "用戶名稱來源（Claim）",
-        "usernameClaimDesc": "首次登入時作為面板用戶名稱的 ID Token 欄位，預設 email。"
+        "usernameClaimDesc": "註冊新帳戶時作為預設使用者名稱的 ID Token 宣告欄位，如 name。"
       }
     },
     "xray": {
@@ -2715,6 +2716,24 @@
       "visit": "造訪",
       "yourBrand": "您的品牌展示位",
       "yourBrandText": "讓每天打開 3X-UI 的數千名伺服器管理員看到您的公司。"
+    },
+    "link": {
+      "title": "關聯帳戶",
+      "intro": "已透過 {email} 驗證身分，請選擇繼續方式。",
+      "introNoEmail": "身分驗證完成，請選擇繼續方式。",
+      "bindTitle": "綁定既有帳戶",
+      "bindDesc": "輸入面板既有帳戶的使用者名稱與密碼，將此身分綁定至該帳戶；面板帳戶只辨識使用者名稱，不儲存信箱。",
+      "bindButton": "登入並綁定",
+      "registerTitle": "註冊新帳戶",
+      "registerDesc": "將建立一個隨機密碼的新面板使用者；預設使用者名稱取自身分資訊，可修改。",
+      "registerButton": "建立新帳戶",
+      "backToLogin": "返回登入",
+      "toasts": {
+        "linked": "帳戶已關聯",
+        "alreadyBound": "該帳號已綁定其他身分",
+        "nameTaken": "該使用者名稱已被占用",
+        "linkFailed": "帳戶關聯失敗，請重試"
+      }
     }
   },
   "tgbot": {

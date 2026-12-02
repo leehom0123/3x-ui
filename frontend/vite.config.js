@@ -108,6 +108,9 @@ function bypassMigratedRoute(req) {
     if (stripped === 'panel' || stripped === 'panel/' || stripped.startsWith('panel/')) {
       return '/index.html';
     }
+    if (stripped === 'oauth/link' || stripped === 'oauth/link/') {
+      return '/link.html';
+    }
   }
   return undefined;
 }
@@ -235,6 +238,7 @@ export default defineConfig({
       input: {
         index: path.resolve(import.meta.dirname, 'index.html'),
         login: path.resolve(import.meta.dirname, 'login.html'),
+        link: path.resolve(import.meta.dirname, 'link.html'),
         subpage: path.resolve(import.meta.dirname, 'subpage.html'),
       },
       output: {
@@ -286,7 +290,7 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      '^/(?:[^/]+/)?(login|logout|getTwoFactorEnable|csrf-token|sponsors|panel|server)(?:/|$)': makeBackendProxy(BACKEND_TARGET),
+      '^/(?:[^/]+/)?(login|logout|getTwoFactorEnable|getOidcEnable|csrf-token|sponsors|panel|server|oauth)(?:/|$)': makeBackendProxy(BACKEND_TARGET),
       '^/$': makeBackendProxy(BACKEND_TARGET),
       '^/[^/]+/$': makeBackendProxy(BACKEND_TARGET),
       '^/(?:[^/]+/)?ws$': {

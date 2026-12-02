@@ -25,22 +25,26 @@ constructs the real router and diffs it against the registry both ways.
 
 Scope: everything under /panel/api/ plus the session-auth surface the
 registry also documents (/login, /logout, /csrf-token, /sponsors,
-/getTwoFactorEnable, /getOidcEnable, /oauth/login, /oauth/callback, /ws).
+/getTwoFactorEnable, /getOidcEnable, /oauth/*, /ws).
 SPA page routes are UI, not API, and stay out;
 registry paths that start with "/{" describe the standalone subscription
 server, which this engine does not serve.
 */
 
 var contractExtraRoutes = map[string]bool{
-	"POST /login":              true,
-	"POST /logout":             true,
-	"GET /csrf-token":          true,
-	"GET /sponsors":            true,
-	"POST /getTwoFactorEnable": true,
-	"POST /getOidcEnable":      true,
-	"GET /oauth/login":         true,
-	"GET /oauth/callback":      true,
-	"GET /ws":                  true,
+	"POST /login":               true,
+	"POST /logout":              true,
+	"GET /csrf-token":           true,
+	"GET /sponsors":             true,
+	"POST /getTwoFactorEnable":  true,
+	"POST /getOidcEnable":       true,
+	"GET /oauth/login":          true,
+	"GET /oauth/callback":       true,
+	"GET /oauth/link":           true,
+	"POST /oauth/link/info":     true,
+	"POST /oauth/link/bind":     true,
+	"POST /oauth/link/register": true,
+	"GET /ws":                   true,
 }
 
 func inContractScope(method, path string) bool {

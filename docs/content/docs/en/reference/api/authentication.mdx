@@ -32,6 +32,45 @@ _openapi:
       title: Returns whether 2FA is enabled on the panel — used by the login page to
         decide whether to show the OTP field.
       url: '#returns-whether-2fa-is-enabled-on-the-panel--used-by-the-login-page-to-decide-whether-to-show-the-otp-field'
+    - depth: 2
+      title: Returns whether OIDC SSO login is fully configured (enabled with issuer,
+        client ID and secret) — used by the login page to decide whether to show
+        the SSO button.
+      url: '#returns-whether-oidc-sso-login-is-fully-configured-enabled-with-issuer-client-id-and-secret--used-by-the-login-page-to-decide-whether-to-show-the-sso-button'
+    - depth: 2
+      title: 'Start the OIDC authorization-code flow: stores the CSRF state in the
+        session and 302-redirects to the provider authorize endpoint configured
+        in Settings.'
+      url: '#start-the-oidc-authorization-code-flow-stores-the-csrf-state-in-the-session-and-302-redirects-to-the-provider-authorize-endpoint-configured-in-settings'
+    - depth: 2
+      title: 'OIDC redirect target: verifies the state and ID token; an oidc_subject
+        match logs straight into the panel, otherwise the verified claims park
+        in the session and the browser is sent to /oauth/link. Errors redirect
+        back to the login page with ?error=oidc_*.'
+      url: '#oidc-redirect-target-verifies-the-state-and-id-token-an-oidc_subject-match-logs-straight-into-the-panel-otherwise-the-verified-claims-park-in-the-session-and-the-browser-is-sent-to-oauthlink-errors-redirect-back-to-the-login-page-with-erroroidc_'
+    - depth: 2
+      title: 'Standalone first-login account-link page (link.html): choose between
+        linking an existing panel account or registering a new user for the
+        verified OIDC identity. Redirects to the login page when no claims are
+        parked.'
+      url: '#standalone-first-login-account-link-page-linkhtml-choose-between-linking-an-existing-panel-account-or-registering-a-new-user-for-the-verified-oidc-identity-redirects-to-the-login-page-when-no-claims-are-parked'
+    - depth: 2
+      title: 'Returns the parked OIDC identity for the link page: suggested username
+        (from the configured username claim), email, and whether 2FA is enabled
+        on the panel.'
+      url: '#returns-the-parked-oidc-identity-for-the-link-page-suggested-username-from-the-configured-username-claim-email-and-whether-2fa-is-enabled-on-the-panel'
+    - depth: 2
+      title: Links the parked OIDC subject to an existing panel account after
+        username+password (+2FA code when enabled) verification; the account
+        must not have a subject bound yet. Panel accounts store no email, so the
+        identifier is the username only. On success the session is logged in as
+        that user.
+      url: '#links-the-parked-oidc-subject-to-an-existing-panel-account-after-usernamepassword-2fa-code-when-enabled-verification-the-account-must-not-have-a-subject-bound-yet-panel-accounts-store-no-email-so-the-identifier-is-the-username-only-on-success-the-session-is-logged-in-as-that-user'
+    - depth: 2
+      title: Creates a panel user for the parked OIDC subject with the given username
+        (collision returns an error instead of a suffix) and an unguessable
+        random password; the session is logged in as the new user.
+      url: '#creates-a-panel-user-for-the-parked-oidc-subject-with-the-given-username-collision-returns-an-error-instead-of-a-suffix-and-an-unguessable-random-password-the-session-is-logged-in-as-the-new-user'
   structuredData:
     headings:
       - content: Authenticate with username + password and receive a session cookie.
@@ -53,6 +92,38 @@ _openapi:
       - content: Returns whether 2FA is enabled on the panel — used by the login page to
           decide whether to show the OTP field.
         id: returns-whether-2fa-is-enabled-on-the-panel--used-by-the-login-page-to-decide-whether-to-show-the-otp-field
+      - content: Returns whether OIDC SSO login is fully configured (enabled with
+          issuer, client ID and secret) — used by the login page to decide
+          whether to show the SSO button.
+        id: returns-whether-oidc-sso-login-is-fully-configured-enabled-with-issuer-client-id-and-secret--used-by-the-login-page-to-decide-whether-to-show-the-sso-button
+      - content: 'Start the OIDC authorization-code flow: stores the CSRF state in the
+          session and 302-redirects to the provider authorize endpoint
+          configured in Settings.'
+        id: start-the-oidc-authorization-code-flow-stores-the-csrf-state-in-the-session-and-302-redirects-to-the-provider-authorize-endpoint-configured-in-settings
+      - content: 'OIDC redirect target: verifies the state and ID token; an oidc_subject
+          match logs straight into the panel, otherwise the verified claims park
+          in the session and the browser is sent to /oauth/link. Errors redirect
+          back to the login page with ?error=oidc_*.'
+        id: oidc-redirect-target-verifies-the-state-and-id-token-an-oidc_subject-match-logs-straight-into-the-panel-otherwise-the-verified-claims-park-in-the-session-and-the-browser-is-sent-to-oauthlink-errors-redirect-back-to-the-login-page-with-erroroidc_
+      - content: 'Standalone first-login account-link page (link.html): choose between
+          linking an existing panel account or registering a new user for the
+          verified OIDC identity. Redirects to the login page when no claims are
+          parked.'
+        id: standalone-first-login-account-link-page-linkhtml-choose-between-linking-an-existing-panel-account-or-registering-a-new-user-for-the-verified-oidc-identity-redirects-to-the-login-page-when-no-claims-are-parked
+      - content: 'Returns the parked OIDC identity for the link page: suggested username
+          (from the configured username claim), email, and whether 2FA is
+          enabled on the panel.'
+        id: returns-the-parked-oidc-identity-for-the-link-page-suggested-username-from-the-configured-username-claim-email-and-whether-2fa-is-enabled-on-the-panel
+      - content: Links the parked OIDC subject to an existing panel account after
+          username+password (+2FA code when enabled) verification; the account
+          must not have a subject bound yet. Panel accounts store no email, so
+          the identifier is the username only. On success the session is logged
+          in as that user.
+        id: links-the-parked-oidc-subject-to-an-existing-panel-account-after-usernamepassword-2fa-code-when-enabled-verification-the-account-must-not-have-a-subject-bound-yet-panel-accounts-store-no-email-so-the-identifier-is-the-username-only-on-success-the-session-is-logged-in-as-that-user
+      - content: Creates a panel user for the parked OIDC subject with the given
+          username (collision returns an error instead of a suffix) and an
+          unguessable random password; the session is logged in as the new user.
+        id: creates-a-panel-user-for-the-parked-oidc-subject-with-the-given-username-collision-returns-an-error-instead-of-a-suffix-and-an-unguessable-random-password-the-session-is-logged-in-as-the-new-user
     contents: []
 ---
 
@@ -63,7 +134,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/login","method":"post"},{"path":"/logout","method":"post"},{"path":"/csrf-token","method":"get"},{"path":"/sponsors","method":"get"},{"path":"/getTwoFactorEnable","method":"post"}]} showTitle />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/login","method":"post"},{"path":"/logout","method":"post"},{"path":"/csrf-token","method":"get"},{"path":"/sponsors","method":"get"},{"path":"/getTwoFactorEnable","method":"post"},{"path":"/getOidcEnable","method":"post"},{"path":"/oauth/login","method":"get"},{"path":"/oauth/callback","method":"get"},{"path":"/oauth/link","method":"get"},{"path":"/oauth/link/info","method":"post"},{"path":"/oauth/link/bind","method":"post"},{"path":"/oauth/link/register","method":"post"}]} showTitle />
     </>
   );
 }

@@ -145,7 +145,8 @@
         "emptyPassword": "Password is required",
         "wrongUsernameOrPassword": "Invalid username or password or two-factor code.",
         "successLogin": "You have successfully logged into your account.",
-        "oidcLoginFailed": "Single sign-on failed. Please try again or log in with a local account."
+        "oidcLoginFailed": "Single sign-on failed. Please try again or log in with a local account.",
+        "oidcLinkExpired": "The verification session expired. Please sign in again."
       },
       "sso": "Sign in with SSO"
     },
@@ -2171,7 +2172,7 @@
         "scopes": "Scopes",
         "scopesDesc": "Comma- or space-separated; openid is always requested.",
         "usernameClaim": "Username claim",
-        "usernameClaimDesc": "ID-token claim used as the panel username on first login, e.g. email."
+        "usernameClaimDesc": "ID-token claim offering the username when registering a new account, e.g. name."
       }
     },
     "xray": {
@@ -2715,6 +2716,24 @@
       "visit": "Visit",
       "yourBrand": "Your brand here",
       "yourBrandText": "Put your company in front of thousands of server admins who open 3X-UI every day."
+    },
+    "link": {
+      "title": "Link your account",
+      "intro": "You signed in as {email}. Choose how to continue.",
+      "introNoEmail": "Your identity is verified. Choose how to continue.",
+      "bindTitle": "Link an existing account",
+      "bindDesc": "Enter the username and password of an existing panel account to bind this identity to it. Panel accounts are identified by username only; email is not stored.",
+      "bindButton": "Sign in and link",
+      "registerTitle": "Create a new account",
+      "registerDesc": "A new panel user is created with an unguessable password. The suggested username comes from your identity and can be changed.",
+      "registerButton": "Create new account",
+      "backToLogin": "Back to login",
+      "toasts": {
+        "linked": "Account linked",
+        "alreadyBound": "This account is already linked to another identity",
+        "nameTaken": "That username is already taken",
+        "linkFailed": "Account link failed. Please try again."
+      }
     }
   },
   "tgbot": {
