@@ -179,6 +179,12 @@ export class AllSetting {
   ldapDefaultTotalGB = 0;
   ldapDefaultExpiryDays = 0;
   ldapDefaultLimitIP = 0;
+  oidcEnable = false;
+  oidcIssuer = '';
+  oidcClientId = '';
+  oidcClientSecret = '';
+  oidcScopes = 'openid,profile,email';
+  oidcUsernameClaim = 'email';
   tgEnabledEvents = 'login.attempt,cpu.high';
   smtpEnable = false;
   smtpHost = '';
@@ -204,6 +210,8 @@ export class AllSetting {
   clearTgBotToken = false;
   clearLdapPassword = false;
   clearSmtpPassword = false;
+  hasOidcClientSecret = false;
+  clearOidcClientSecret = false;
   discordBotEnable = false;
   discordBotToken = '';
   discordChannelId = '';

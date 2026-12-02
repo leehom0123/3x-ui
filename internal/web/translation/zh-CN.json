@@ -144,8 +144,10 @@
         "emptyUsername": "请输入用户名",
         "emptyPassword": "请输入密码",
         "wrongUsernameOrPassword": "用户名、密码或双重验证码无效。",
-        "successLogin": "您已成功登录您的账户。"
-      }
+        "successLogin": "您已成功登录您的账户。",
+        "oidcLoginFailed": "单点登录失败，请重试或使用本地账号登录。"
+      },
+      "sso": "使用统一认证登录"
     },
     "index": {
       "cpu": "CPU",
@@ -2035,7 +2037,21 @@
       "wechatReportTime": "报告时间",
       "wechatReportTimeDesc": "使用 Cron 表达式或 @daily 等预设。",
       "wechatEvents": "事件告警",
-      "wechatEventsDesc": "选择需要发送微信通知的面板事件，并设置告警阈值。"
+      "wechatEventsDesc": "选择需要发送微信通知的面板事件，并设置告警阈值。",
+      "oidc": {
+        "enable": "启用 OIDC 登录",
+        "issuer": "OIDC 发行方（Issuer）",
+        "issuerDesc": "身份提供商的基础地址，端点通过 /.well-known/openid-configuration 自动发现",
+        "clientId": "客户端 ID",
+        "clientSecret": "客户端密钥",
+        "secretConfigured": "已配置；留空表示保持不变。",
+        "secretUnconfigured": "未配置。",
+        "secretPlaceholder": "已配置 - 输入新值以替换",
+        "scopes": "授权范围（Scopes）",
+        "scopesDesc": "用逗号或空格分隔；始终包含 openid。",
+        "usernameClaim": "用户名来源（Claim）",
+        "usernameClaimDesc": "首次登录时用作面板用户名的 ID Token 字段，默认 email。"
+      }
     },
     "xray": {
       "importRules": "导入规则",

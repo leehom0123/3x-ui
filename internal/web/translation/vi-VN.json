@@ -144,8 +144,10 @@
         "emptyUsername": "Vui lòng nhập tên người dùng.",
         "emptyPassword": "Vui lòng nhập mật khẩu.",
         "wrongUsernameOrPassword": "Tên người dùng, mật khẩu hoặc mã xác thực hai yếu tố không hợp lệ.",
-        "successLogin": "Bạn đã đăng nhập vào tài khoản thành công."
-      }
+        "successLogin": "Bạn đã đăng nhập vào tài khoản thành công.",
+        "oidcLoginFailed": "Đăng nhập một lần thất bại. Hãy thử lại hoặc đăng nhập bằng tài khoản cục bộ."
+      },
+      "sso": "Đăng nhập bằng SSO"
     },
     "index": {
       "cpu": "CPU",
@@ -2035,7 +2037,21 @@
       "wechatReportTime": "Lịch báo cáo",
       "wechatReportTimeDesc": "Dùng biểu thức cron hoặc giá trị như @daily.",
       "wechatEvents": "Cảnh báo sự kiện",
-      "wechatEventsDesc": "Chọn sự kiện gửi thông báo và đặt ngưỡng cảnh báo."
+      "wechatEventsDesc": "Chọn sự kiện gửi thông báo và đặt ngưỡng cảnh báo.",
+      "oidc": {
+        "enable": "Bật đăng nhập OIDC",
+        "issuer": "Nhà phát hành OIDC",
+        "issuerDesc": "URL gốc của nhà cung cấp danh tính; các endpoint được khám phá qua /.well-known/openid-configuration",
+        "clientId": "ID khách hàng",
+        "clientSecret": "Mật khẩu khách hàng",
+        "secretConfigured": "Đã cấu hình; để trống để giữ mật khẩu hiện tại.",
+        "secretUnconfigured": "Chưa cấu hình.",
+        "secretPlaceholder": "Đã cấu hình - nhập giá trị mới để thay thế",
+        "scopes": "Phạm vi",
+        "scopesDesc": "Phân tách bằng dấu phẩy hoặc dấu cách; openid luôn được yêu cầu.",
+        "usernameClaim": "Claim tên người dùng",
+        "usernameClaimDesc": "Claim trong ID token được dùng làm tên người dùng bảng điều khiển khi đăng nhập lần đầu, ví dụ email."
+      }
     },
     "xray": {
       "importRules": "Nhập quy tắc",

@@ -144,8 +144,10 @@
         "emptyUsername": "Kullanıcı adı zorunludur",
         "emptyPassword": "Şifre zorunludur",
         "wrongUsernameOrPassword": "Geçersiz kullanıcı adı, şifre veya iki adımlı doğrulama kodu.",
-        "successLogin": "Hesabınıza başarıyla giriş yaptınız."
-      }
+        "successLogin": "Hesabınıza başarıyla giriş yaptınız.",
+        "oidcLoginFailed": "Tek oturum açma başarısız oldu. Yeniden deneyin veya yerel hesapla giriş yapın."
+      },
+      "sso": "SSO ile giriş yap"
     },
     "index": {
       "cpu": "CPU",
@@ -2035,7 +2037,21 @@
       "wechatReportTime": "Rapor zamanlaması",
       "wechatReportTimeDesc": "Cron ifadesi veya @daily gibi bir ön ayar kullanın.",
       "wechatEvents": "Olay uyarıları",
-      "wechatEventsDesc": "Bildirim gönderecek olayları seçin ve uyarı eşiklerini ayarlayın."
+      "wechatEventsDesc": "Bildirim gönderecek olayları seçin ve uyarı eşiklerini ayarlayın.",
+      "oidc": {
+        "enable": "OIDC oturum açmayı etkinleştir",
+        "issuer": "OIDC veren",
+        "issuerDesc": "Kimlik sağlayıcının temel URL'si; uç noktalar /.well-known/openid-configuration üzerinden keşfedilir",
+        "clientId": "İstemci kimliği",
+        "clientSecret": "İstemci sırrı",
+        "secretConfigured": "Yapılandırıldı; mevcut sırrı korumak için boş bırakın.",
+        "secretUnconfigured": "Yapılandırılmadı.",
+        "secretPlaceholder": "Yapılandırıldı - değiştirmek için yeni bir değer girin",
+        "scopes": "Kapsamlar",
+        "scopesDesc": "Virgül veya boşlukla ayrılmış; openid her zaman istenir.",
+        "usernameClaim": "Kullanıcı adı claim'i",
+        "usernameClaimDesc": "İlk oturum açmada panel kullanıcı adı olarak kullanılan ID token claim'i, ör. email."
+      }
     },
     "xray": {
       "save": "Kaydet",

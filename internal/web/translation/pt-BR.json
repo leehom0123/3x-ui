@@ -144,8 +144,10 @@
         "emptyUsername": "Nome de usuário é obrigatório",
         "emptyPassword": "Senha é obrigatória",
         "wrongUsernameOrPassword": "Nome de usuário, senha ou código de dois fatores inválido.",
-        "successLogin": "Você entrou na sua conta com sucesso."
-      }
+        "successLogin": "Você entrou na sua conta com sucesso.",
+        "oidcLoginFailed": "Falha no single sign-on. Tente novamente ou entre com uma conta local."
+      },
+      "sso": "Entrar com SSO"
     },
     "index": {
       "cpu": "CPU",
@@ -2035,7 +2037,21 @@
       "wechatReportTime": "Agendamento do relatório",
       "wechatReportTimeDesc": "Use uma expressão cron ou uma opção como @daily.",
       "wechatEvents": "Alertas de eventos",
-      "wechatEventsDesc": "Escolha os eventos que enviam notificações e os limites de alerta."
+      "wechatEventsDesc": "Escolha os eventos que enviam notificações e os limites de alerta.",
+      "oidc": {
+        "enable": "Ativar login OIDC",
+        "issuer": "Emissor OIDC",
+        "issuerDesc": "URL base do provedor de identidade; os endpoints são descobertos em /.well-known/openid-configuration",
+        "clientId": "ID do cliente",
+        "clientSecret": "Segredo do cliente",
+        "secretConfigured": "Configurado; deixe em branco para manter o segredo atual.",
+        "secretUnconfigured": "Não configurado.",
+        "secretPlaceholder": "Configurado - insira um novo valor para substituir",
+        "scopes": "Escopos",
+        "scopesDesc": "Separados por vírgula ou espaço; openid é sempre solicitado.",
+        "usernameClaim": "Claim de nome de usuário",
+        "usernameClaimDesc": "Claim do ID token usada como nome de usuário do painel no primeiro login, ex. email."
+      }
     },
     "xray": {
       "importRules": "Importar regras",

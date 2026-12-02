@@ -144,8 +144,10 @@
         "emptyUsername": "Username is required",
         "emptyPassword": "Password is required",
         "wrongUsernameOrPassword": "Invalid username or password or two-factor code.",
-        "successLogin": "You have successfully logged into your account."
-      }
+        "successLogin": "You have successfully logged into your account.",
+        "oidcLoginFailed": "Single sign-on failed. Please try again or log in with a local account."
+      },
+      "sso": "Sign in with SSO"
     },
     "index": {
       "cpu": "CPU",
@@ -2156,7 +2158,21 @@
       "wechatReportTime": "Report schedule",
       "wechatReportTimeDesc": "Use a cron expression or a preset such as @daily.",
       "wechatEvents": "Event alerts",
-      "wechatEventsDesc": "Choose which panel events send WeChat notifications and set the alert thresholds."
+      "wechatEventsDesc": "Choose which panel events send WeChat notifications and set the alert thresholds.",
+      "oidc": {
+        "enable": "Enable OIDC login",
+        "issuer": "OIDC issuer",
+        "issuerDesc": "Base URL of the identity provider; endpoints are discovered via /.well-known/openid-configuration",
+        "clientId": "Client ID",
+        "clientSecret": "Client secret",
+        "secretConfigured": "Configured; leave blank to keep the current secret.",
+        "secretUnconfigured": "Not configured.",
+        "secretPlaceholder": "Configured - enter a new value to replace",
+        "scopes": "Scopes",
+        "scopesDesc": "Comma- or space-separated; openid is always requested.",
+        "usernameClaim": "Username claim",
+        "usernameClaimDesc": "ID-token claim used as the panel username on first login, e.g. email."
+      }
     },
     "xray": {
       "save": "Save",

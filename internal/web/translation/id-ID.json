@@ -144,8 +144,10 @@
         "emptyUsername": "Nama Pengguna diperlukan",
         "emptyPassword": "Kata Sandi diperlukan",
         "wrongUsernameOrPassword": "Username, kata sandi, atau kode dua faktor tidak valid.",
-        "successLogin": "Anda telah berhasil masuk ke akun Anda."
-      }
+        "successLogin": "Anda telah berhasil masuk ke akun Anda.",
+        "oidcLoginFailed": "Single sign-on gagal. Coba lagi atau masuk dengan akun lokal."
+      },
+      "sso": "Masuk dengan SSO"
     },
     "index": {
       "cpu": "CPU",
@@ -2035,7 +2037,21 @@
       "wechatReportTime": "Jadwal laporan",
       "wechatReportTimeDesc": "Gunakan ekspresi cron atau preset seperti @daily.",
       "wechatEvents": "Peringatan peristiwa",
-      "wechatEventsDesc": "Pilih peristiwa yang mengirim notifikasi dan atur ambang peringatan."
+      "wechatEventsDesc": "Pilih peristiwa yang mengirim notifikasi dan atur ambang peringatan.",
+      "oidc": {
+        "enable": "Aktifkan login OIDC",
+        "issuer": "Issuer OIDC",
+        "issuerDesc": "URL dasar penyedia identitas; endpoint ditemukan melalui /.well-known/openid-configuration",
+        "clientId": "ID klien",
+        "clientSecret": "Rahasia klien",
+        "secretConfigured": "Terkonfigurasi; biarkan kosong untuk mempertahankan rahasia saat ini.",
+        "secretUnconfigured": "Belum dikonfigurasi.",
+        "secretPlaceholder": "Terkonfigurasi - masukkan nilai baru untuk menggantikan",
+        "scopes": "Scopes",
+        "scopesDesc": "Dipisahkan koma atau spasi; openid selalu diminta.",
+        "usernameClaim": "Klaim nama pengguna",
+        "usernameClaimDesc": "Klaim ID token yang dipakai sebagai nama pengguna panel saat login pertama, mis. email."
+      }
     },
     "xray": {
       "save": "Simpan",

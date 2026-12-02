@@ -144,8 +144,10 @@
         "emptyUsername": "ユーザー名を入力してください",
         "emptyPassword": "パスワードを入力してください",
         "wrongUsernameOrPassword": "ユーザー名、パスワード、または二段階認証コードが無効です。",
-        "successLogin": "アカウントに正常にログインしました。"
-      }
+        "successLogin": "アカウントに正常にログインしました。",
+        "oidcLoginFailed": "シングルサインオンに失敗しました。再試行するかローカルアカウントでログインしてください。"
+      },
+      "sso": "SSO でログイン"
     },
     "index": {
       "cpu": "CPU",
@@ -2035,7 +2037,21 @@
       "wechatReportTime": "レポートのスケジュール",
       "wechatReportTimeDesc": "Cron 式または @daily などのプリセットを使用します。",
       "wechatEvents": "イベントアラート",
-      "wechatEventsDesc": "WeChat 通知を送信するイベントとアラートのしきい値を選択します。"
+      "wechatEventsDesc": "WeChat 通知を送信するイベントとアラートのしきい値を選択します。",
+      "oidc": {
+        "enable": "OIDC ログインを有効化",
+        "issuer": "OIDC イシューア",
+        "issuerDesc": "ID プロバイダーのベース URL。エンドポイントは /.well-known/openid-configuration で検出されます",
+        "clientId": "クライアント ID",
+        "clientSecret": "クライアントシークレット",
+        "secretConfigured": "設定済み。空欄のままだと現在の値を保持します。",
+        "secretUnconfigured": "未設定",
+        "secretPlaceholder": "設定済み - 新しい値を入力すると置き換わります",
+        "scopes": "スコープ",
+        "scopesDesc": "カンマまたはスペース区切り。openid は常に要求されます。",
+        "usernameClaim": "ユーザー名クレーム",
+        "usernameClaimDesc": "初回ログイン時にパネルのユーザー名として使われる ID トークンのクレーム（例: email）。"
+      }
     },
     "xray": {
       "importRules": "ルールをインポート",

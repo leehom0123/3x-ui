@@ -144,8 +144,10 @@
         "emptyUsername": "Zadajte používateľské meno",
         "emptyPassword": "Zadajte heslo",
         "wrongUsernameOrPassword": "Nesprávne používateľské meno, heslo alebo kód dvojfaktorového overenia.",
-        "successLogin": "Úspešne ste sa prihlásili."
-      }
+        "successLogin": "Úspešne ste sa prihlásili.",
+        "oidcLoginFailed": "Jednotné prihlásenie zlyhalo. Skúste to znova alebo sa prihláste lokálnym účtom."
+      },
+      "sso": "Prihlásiť sa cez SSO"
     },
     "index": {
       "cpu": "CPU",
@@ -2156,7 +2158,21 @@
       "wechatReportTime": "Plán prehľadov",
       "wechatReportTimeDesc": "Použite výraz cron alebo predvoľbu ako @daily.",
       "wechatEvents": "Upozornenia na udalosti",
-      "wechatEventsDesc": "Vyberte udalosti pre oznámenia a nastavte prahy upozornení."
+      "wechatEventsDesc": "Vyberte udalosti pre oznámenia a nastavte prahy upozornení.",
+      "oidc": {
+        "enable": "Povoliť prihlásenie OIDC",
+        "issuer": "Emitent OIDC",
+        "issuerDesc": "Základná URL poskytovateľa identity; koncové body sa zisťujú cez /.well-known/openid-configuration",
+        "clientId": "ID klienta",
+        "clientSecret": "Tajomstvo klienta",
+        "secretConfigured": "Nastavené; nechajte prázdne, aby sa zachoval aktuálny tajomstvo.",
+        "secretUnconfigured": "Nenastavené.",
+        "secretPlaceholder": "Nastavené - zadajte novú hodnotu na nahradenie",
+        "scopes": "Oblasti",
+        "scopesDesc": "Oddelené čiarkami alebo medzermi; openid sa požaduje vždy.",
+        "usernameClaim": "Claim používateľského mena",
+        "usernameClaimDesc": "Claim z ID tokenu použitý ako meno používateľa panela pri prvom prihlásení, napr. email."
+      }
     },
     "xray": {
       "save": "Uložiť",

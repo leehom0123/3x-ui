@@ -144,8 +144,10 @@
         "emptyUsername": "Введите имя пользователя",
         "emptyPassword": "Введите пароль",
         "wrongUsernameOrPassword": "Неверные данные учетной записи.",
-        "successLogin": "Вход выполнен успешно"
-      }
+        "successLogin": "Вход выполнен успешно",
+        "oidcLoginFailed": "Однократный вход не удался. Повторите попытку или войдите с локальным аккаунтом."
+      },
+      "sso": "Войти через SSO"
     },
     "index": {
       "cpu": "ЦП",
@@ -2035,7 +2037,21 @@
       "wechatReportTime": "Расписание отчётов",
       "wechatReportTimeDesc": "Используйте выражение cron или шаблон, например @daily.",
       "wechatEvents": "Оповещения о событиях",
-      "wechatEventsDesc": "Выберите события для уведомлений и пороговые значения."
+      "wechatEventsDesc": "Выберите события для уведомлений и пороговые значения.",
+      "oidc": {
+        "enable": "Включить вход OIDC",
+        "issuer": "Эмитент OIDC",
+        "issuerDesc": "Базовый URL провайдера идентичности; endpoints обнаруживаются через /.well-known/openid-configuration",
+        "clientId": "ID клиента",
+        "clientSecret": "Секрет клиента",
+        "secretConfigured": "Настроено; оставьте пустым, чтобы сохранить текущий секрет.",
+        "secretUnconfigured": "Не настроено.",
+        "secretPlaceholder": "Настроено - введите новое значение для замены",
+        "scopes": "Области",
+        "scopesDesc": "Разделяются запятыми или пробелами; openid запрашивается всегда.",
+        "usernameClaim": "Клейм имени пользователя",
+        "usernameClaimDesc": "Клейм ID-токена, используемый как имя пользователя панели при первом входе, напр. email."
+      }
     },
     "xray": {
       "importRules": "Импорт правил",

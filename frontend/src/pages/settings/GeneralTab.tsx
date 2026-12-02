@@ -810,6 +810,75 @@ export default function GeneralTab({ allSetting, updateSetting }: GeneralTabProp
             </>
           ),
         },
+        {
+          key: '7',
+          label: catTabLabel(<SafetyCertificateOutlined aria-hidden />, 'OIDC', isMobile),
+          children: (
+            <>
+              <SettingListItem paddings="small" title={t('pages.settings.oidc.enable')}>
+                <Switch
+                  checked={allSetting.oidcEnable}
+                  onChange={(v) => updateSetting({ oidcEnable: v })}
+                />
+              </SettingListItem>
+              <SettingListItem
+                paddings="small"
+                title={t('pages.settings.oidc.issuer')}
+                description={t('pages.settings.oidc.issuerDesc')}
+              >
+                <Input
+                  value={allSetting.oidcIssuer}
+                  placeholder="https://idp.example.com"
+                  onChange={(e) => updateSetting({ oidcIssuer: e.target.value })}
+                />
+              </SettingListItem>
+              <SettingListItem paddings="small" title={t('pages.settings.oidc.clientId')}>
+                <Input
+                  value={allSetting.oidcClientId}
+                  onChange={(e) => updateSetting({ oidcClientId: e.target.value })}
+                />
+              </SettingListItem>
+              <SettingListItem
+                paddings="small"
+                title={t('pages.settings.oidc.clientSecret')}
+                description={
+                  allSetting.hasOidcClientSecret && !allSetting.clearOidcClientSecret
+                    ? t('pages.settings.oidc.secretConfigured')
+                    : t('pages.settings.oidc.secretUnconfigured')
+                }
+              >
+                <SecretInput
+                  value={allSetting.oidcClientSecret}
+                  configured={allSetting.hasOidcClientSecret}
+                  clearArmed={allSetting.clearOidcClientSecret}
+                  placeholder={t('pages.settings.oidc.secretPlaceholder')}
+                  onChange={(v) => updateSetting({ oidcClientSecret: v })}
+                  onClearArmedChange={(armed) => updateSetting({ clearOidcClientSecret: armed })}
+                />
+              </SettingListItem>
+              <SettingListItem
+                paddings="small"
+                title={t('pages.settings.oidc.scopes')}
+                description={t('pages.settings.oidc.scopesDesc')}
+              >
+                <Input
+                  value={allSetting.oidcScopes}
+                  onChange={(e) => updateSetting({ oidcScopes: e.target.value })}
+                />
+              </SettingListItem>
+              <SettingListItem
+                paddings="small"
+                title={t('pages.settings.oidc.usernameClaim')}
+                description={t('pages.settings.oidc.usernameClaimDesc')}
+              >
+                <Input
+                  value={allSetting.oidcUsernameClaim}
+                  onChange={(e) => updateSetting({ oidcUsernameClaim: e.target.value })}
+                />
+              </SettingListItem>
+            </>
+          ),
+        },
       ]}
     />
   );

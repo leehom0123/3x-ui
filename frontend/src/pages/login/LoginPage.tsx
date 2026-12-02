@@ -18,6 +18,7 @@ import {
   LockOutlined,
   MoonFilled,
   MoonOutlined,
+  SafetyCertificateOutlined,
   SunOutlined,
   TranslationOutlined,
   UserOutlined,
@@ -47,9 +48,19 @@ export default function LoginPage() {
     setMessageInstance(messageApi);
   }, [messageApi]);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (!params.get('error')?.startsWith('oidc_')) return;
+    messageApi.error(t('pages.login.toasts.oidcLoginFailed'));
+    params.delete('error');
+    const query = params.toString();
+    window.history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : ''));
+  }, [messageApi, t]);
+
   const [fetched, setFetched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [twoFactorEnable, setTwoFactorEnable] = useState(false);
+  const [oidcEnable, setOidcEnable] = useState(false);
   const [headlineIndex, setHeadlineIndex] = useState(0);
   const methods = useForm<LoginForm>({
     defaultValues: { username: '', password: '', twoFactorCode: '' },
@@ -68,9 +79,13 @@ export default function LoginPage() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const msg = await HttpUtil.post('/getTwoFactorEnable');
+      const [twoFactorMsg, oidcMsg] = await Promise.all([
+        HttpUtil.post('/getTwoFactorEnable'),
+        HttpUtil.post('/getOidcEnable'),
+      ]);
       if (cancelled) return;
-      if (msg.success) setTwoFactorEnable(!!msg.obj);
+      if (twoFactorMsg.success) setTwoFactorEnable(!!twoFactorMsg.obj);
+      if (oidcMsg.success) setOidcEnable(!!oidcMsg.obj);
       setFetched(true);
     })();
     return () => {
@@ -250,6 +265,17 @@ export default function LoginPage() {
                       </Button>
                     </Form.Item>
                   </Form>
+                  {oidcEnable && (
+                    <Button
+                      className="sso-btn"
+                      size="large"
+                      block
+                      icon={<SafetyCertificateOutlined aria-hidden />}
+                      href={basePath + 'oauth/login'}
+                    >
+                      {t('pages.login.sso')}
+                    </Button>
+                  )}
                 </FormProvider>
                 <SponsorSlot slot="login" variant="compact" className="login-sponsor" />
               </div>

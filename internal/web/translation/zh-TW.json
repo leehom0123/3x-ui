@@ -144,8 +144,10 @@
         "emptyUsername": "請輸入使用者名稱",
         "emptyPassword": "請輸入密碼",
         "wrongUsernameOrPassword": "用戶名、密碼或雙重驗證碼無效。",
-        "successLogin": "您已成功登入您的帳戶。"
-      }
+        "successLogin": "您已成功登入您的帳戶。",
+        "oidcLoginFailed": "單一登入失敗，請重試或使用本機帳號登入。"
+      },
+      "sso": "使用單一身分驗證登入"
     },
     "index": {
       "cpu": "CPU",
@@ -2035,7 +2037,21 @@
       "wechatReportTime": "報告時間",
       "wechatReportTimeDesc": "使用 Cron 運算式或 @daily 等預設。",
       "wechatEvents": "事件警報",
-      "wechatEventsDesc": "選擇需要傳送微信通知的面板事件，並設定警報門檻。"
+      "wechatEventsDesc": "選擇需要傳送微信通知的面板事件，並設定警報門檻。",
+      "oidc": {
+        "enable": "啟用 OIDC 登入",
+        "issuer": "OIDC 發行方（Issuer）",
+        "issuerDesc": "身分提供者的基礎網址，端點透過 /.well-known/openid-configuration 自動發現",
+        "clientId": "用戶端 ID",
+        "clientSecret": "用戶端密碼",
+        "secretConfigured": "已設定；留空表示保持不變。",
+        "secretUnconfigured": "未設定。",
+        "secretPlaceholder": "已設定 - 輸入新值以取代",
+        "scopes": "授權範圍（Scopes）",
+        "scopesDesc": "以逗號或空格分隔；始終包含 openid。",
+        "usernameClaim": "用戶名稱來源（Claim）",
+        "usernameClaimDesc": "首次登入時作為面板用戶名稱的 ID Token 欄位，預設 email。"
+      }
     },
     "xray": {
       "save": "儲存",

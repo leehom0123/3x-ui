@@ -412,6 +412,10 @@
   margin-bottom: 0;
 }
 
+.sso-btn {
+  margin-top: 12px;
+}
+
 .login-sponsor {
   margin-top: 20px;
 }

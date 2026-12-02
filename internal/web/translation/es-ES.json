@@ -144,8 +144,10 @@
         "emptyUsername": "Por favor ingresa el nombre de usuario.",
         "emptyPassword": "Por favor ingresa la contraseña.",
         "wrongUsernameOrPassword": "Nombre de usuario, contraseña o código de dos factores incorrecto.",
-        "successLogin": "Has iniciado sesión en tu cuenta correctamente."
-      }
+        "successLogin": "Has iniciado sesión en tu cuenta correctamente.",
+        "oidcLoginFailed": "Falló el inicio de sesión único. Inténtelo de nuevo o inicie sesión con una cuenta local."
+      },
+      "sso": "Iniciar sesión con SSO"
     },
     "index": {
       "cpu": "CPU",
@@ -2035,7 +2037,21 @@
       "wechatReportTime": "Horario del informe",
       "wechatReportTimeDesc": "Usa una expresión cron o un valor como @daily.",
       "wechatEvents": "Alertas de eventos",
-      "wechatEventsDesc": "Elige los eventos que envían notificaciones y sus umbrales."
+      "wechatEventsDesc": "Elige los eventos que envían notificaciones y sus umbrales.",
+      "oidc": {
+        "enable": "Activar inicio de sesión OIDC",
+        "issuer": "Emisor OIDC",
+        "issuerDesc": "URL base del proveedor de identidad; los extremos se descubren en /.well-known/openid-configuration",
+        "clientId": "ID de cliente",
+        "clientSecret": "Secreto de cliente",
+        "secretConfigured": "Configurado; déjelo en blanco para conservar el secreto actual.",
+        "secretUnconfigured": "Sin configurar.",
+        "secretPlaceholder": "Configurado: introduzca un valor nuevo para reemplazar",
+        "scopes": "Ámbitos",
+        "scopesDesc": "Separados por comas o espacios; openid siempre se solicita.",
+        "usernameClaim": "Reclamo de usuario",
+        "usernameClaimDesc": "Reclamo del ID token usado como usuario del panel en el primer inicio, p. ej. email."
+      }
     },
     "xray": {
       "save": "Guardar configuración",
